@@ -1,22 +1,47 @@
+using System;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class InputController : MonoBehaviour
 {
     public static InputController Instance { get; private set; }
 
+    // Event fired once each time the Jump button is pressed
+    public event Action OnJumpPressed;
+
     private NewInputAction inputSystem;
-    
+
     private void Awake()
     {
         Instance = this;
         inputSystem = new NewInputAction();
-        inputSystem.Enable();   
     }
 
-    //For the Jump
-    public bool IsJumpPressed()
+    private void OnEnable()
     {
-        return inputSystem.Player.Jump.triggered;
+        inputSystem.Player.Jump.performed += HandleJump;
+        inputSystem.Enable();
+    }
+
+    private void OnDisable()
+    {
+        inputSystem.Player.Jump.performed -= HandleJump;
+        inputSystem.Disable();
+    }
+
+    private void OnDestroy()
+    {
+        inputSystem.Dispose();
+        if (Instance == this)
+        {
+            Instance = null;
+        }
+    }
+
+    //For the Jump (event handler)
+    private void HandleJump(InputAction.CallbackContext context)
+    {
+        OnJumpPressed?.Invoke();
     }
 
     //For the Look
