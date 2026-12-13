@@ -151,6 +151,16 @@ public partial class @NewInputAction: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""initialStateCheck"": true,
                     ""priority"": 0
+                },
+                {
+                    ""name"": ""Collect/Cut"",
+                    ""type"": ""Button"",
+                    ""id"": ""898c4863-daf2-4802-9201-1528bdbe6059"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
                 }
             ],
             ""bindings"": [
@@ -263,6 +273,28 @@ public partial class @NewInputAction: IInputActionCollection2, IDisposable
                     ""action"": ""MauseWatch"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""4df8f3d3-f343-4cfc-b8d0-0248cf5a3d48"",
+                    ""path"": ""<Keyboard>/e"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Collect/Cut"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""809f09bf-2bb4-4139-9a7e-babe2001b621"",
+                    ""path"": ""<Mouse>/leftButton"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Collect/Cut"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -277,6 +309,7 @@ public partial class @NewInputAction: IInputActionCollection2, IDisposable
         m_Player_Right = m_Player.FindAction("Right", throwIfNotFound: true);
         m_Player_Jump = m_Player.FindAction("Jump", throwIfNotFound: true);
         m_Player_MauseWatch = m_Player.FindAction("MauseWatch", throwIfNotFound: true);
+        m_Player_CollectCut = m_Player.FindAction("Collect/Cut", throwIfNotFound: true);
     }
 
     ~@NewInputAction()
@@ -363,6 +396,7 @@ public partial class @NewInputAction: IInputActionCollection2, IDisposable
     private readonly InputAction m_Player_Right;
     private readonly InputAction m_Player_Jump;
     private readonly InputAction m_Player_MauseWatch;
+    private readonly InputAction m_Player_CollectCut;
     /// <summary>
     /// Provides access to input actions defined in input action map "Player".
     /// </summary>
@@ -398,6 +432,10 @@ public partial class @NewInputAction: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "Player/MauseWatch".
         /// </summary>
         public InputAction @MauseWatch => m_Wrapper.m_Player_MauseWatch;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/CollectCut".
+        /// </summary>
+        public InputAction @CollectCut => m_Wrapper.m_Player_CollectCut;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -442,6 +480,9 @@ public partial class @NewInputAction: IInputActionCollection2, IDisposable
             @MauseWatch.started += instance.OnMauseWatch;
             @MauseWatch.performed += instance.OnMauseWatch;
             @MauseWatch.canceled += instance.OnMauseWatch;
+            @CollectCut.started += instance.OnCollectCut;
+            @CollectCut.performed += instance.OnCollectCut;
+            @CollectCut.canceled += instance.OnCollectCut;
         }
 
         /// <summary>
@@ -471,6 +512,9 @@ public partial class @NewInputAction: IInputActionCollection2, IDisposable
             @MauseWatch.started -= instance.OnMauseWatch;
             @MauseWatch.performed -= instance.OnMauseWatch;
             @MauseWatch.canceled -= instance.OnMauseWatch;
+            @CollectCut.started -= instance.OnCollectCut;
+            @CollectCut.performed -= instance.OnCollectCut;
+            @CollectCut.canceled -= instance.OnCollectCut;
         }
 
         /// <summary>
@@ -553,5 +597,12 @@ public partial class @NewInputAction: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnMauseWatch(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "Collect/Cut" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnCollectCut(InputAction.CallbackContext context);
     }
 }

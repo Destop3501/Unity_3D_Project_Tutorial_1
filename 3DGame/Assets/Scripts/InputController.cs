@@ -50,6 +50,11 @@ public class InputController : MonoBehaviour
         return inputSystem.Player.MauseWatch.ReadValue<Vector2>();
     }
 
+    public bool IsEOrLeftMouseButtonClick()
+    {
+        return inputSystem.Player.CollectCut.IsPressed();
+    }
+
     //For the Movement
     public bool IsForwardPressed()
     {
