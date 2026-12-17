@@ -75,4 +75,9 @@ public class InputController : MonoBehaviour
     {
         return inputSystem.Player.Right.IsPressed();
     }
+
+    public bool IsTabPressed()
+    {
+        return inputSystem.Player.InventoryLook.WasPressedThisFrame();
+    }
 }

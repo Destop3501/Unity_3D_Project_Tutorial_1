@@ -75,6 +75,16 @@
                     "interactions": "",
                     "initialStateCheck": false,
                     "priority": 0
+                },
+                {
+                    "name": "InventoryLook",
+                    "type": "Button",
+                    "id": "a9b46a89-38ed-41b1-bea4-32e1678b8191",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
                 }
             ],
             "bindings": [
@@ -207,6 +217,17 @@
                     "processors": "",
                     "groups": "",
                     "action": "Collect/Cut",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "7d26e7da-369e-4564-90d9-5afbc0baf439",
+                    "path": "<Keyboard>/tab",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "InventoryLook",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

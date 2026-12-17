@@ -16,28 +16,31 @@ public class MouseMovement : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Start()
     {
-        //Cursor.lockState = CursorLockMode.Locked;
+        Cursor.lockState = CursorLockMode.Locked;
     }
 
     // Update is called once per frame
     private void Update()
     {
-        if(InputController.Instance.GetInputLook() != Vector2.zero)
+        if(!InventorySlot.Instance.IsInventorySlotUIOpen())
         {
-            mouseX = InputController.Instance.GetInputLook().x * mouseSensitive * Time.deltaTime;
-            mouseY = InputController.Instance.GetInputLook().y * mouseSensitive * Time.deltaTime;
+            if (InputController.Instance.GetInputLook() != Vector2.zero)
+            {
+                mouseX = InputController.Instance.GetInputLook().x * mouseSensitive * Time.deltaTime;
+                mouseY = InputController.Instance.GetInputLook().y * mouseSensitive * Time.deltaTime;
+            }
+            else
+            {
+                mouseX = 0f;
+                mouseY = 0f;
+            }
+
+            xRotation -= mouseY;
+            xRotation = Mathf.Clamp(xRotation, -90f, 90f);
+
+            yRotation += mouseX;
+
+            transform.localRotation = Quaternion.Euler(xRotation, yRotation, 0f);
         }
-        else
-        {
-            mouseX = 0f;
-            mouseY = 0f;
-        }
-
-        xRotation -= mouseY;
-        xRotation = Mathf.Clamp(xRotation, -90f, 90f);
-
-        yRotation += mouseX;
-
-        transform.localRotation = Quaternion.Euler(xRotation, yRotation, 0f);
     }
 }

@@ -161,6 +161,16 @@ public partial class @NewInputAction: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""initialStateCheck"": false,
                     ""priority"": 0
+                },
+                {
+                    ""name"": ""InventoryLook"",
+                    ""type"": ""Button"",
+                    ""id"": ""a9b46a89-38ed-41b1-bea4-32e1678b8191"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
                 }
             ],
             ""bindings"": [
@@ -295,6 +305,17 @@ public partial class @NewInputAction: IInputActionCollection2, IDisposable
                     ""action"": ""Collect/Cut"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""7d26e7da-369e-4564-90d9-5afbc0baf439"",
+                    ""path"": ""<Keyboard>/tab"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""InventoryLook"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -310,6 +331,7 @@ public partial class @NewInputAction: IInputActionCollection2, IDisposable
         m_Player_Jump = m_Player.FindAction("Jump", throwIfNotFound: true);
         m_Player_MauseWatch = m_Player.FindAction("MauseWatch", throwIfNotFound: true);
         m_Player_CollectCut = m_Player.FindAction("Collect/Cut", throwIfNotFound: true);
+        m_Player_InventoryLook = m_Player.FindAction("InventoryLook", throwIfNotFound: true);
     }
 
     ~@NewInputAction()
@@ -397,6 +419,7 @@ public partial class @NewInputAction: IInputActionCollection2, IDisposable
     private readonly InputAction m_Player_Jump;
     private readonly InputAction m_Player_MauseWatch;
     private readonly InputAction m_Player_CollectCut;
+    private readonly InputAction m_Player_InventoryLook;
     /// <summary>
     /// Provides access to input actions defined in input action map "Player".
     /// </summary>
@@ -436,6 +459,10 @@ public partial class @NewInputAction: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "Player/CollectCut".
         /// </summary>
         public InputAction @CollectCut => m_Wrapper.m_Player_CollectCut;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/InventoryLook".
+        /// </summary>
+        public InputAction @InventoryLook => m_Wrapper.m_Player_InventoryLook;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -483,6 +510,9 @@ public partial class @NewInputAction: IInputActionCollection2, IDisposable
             @CollectCut.started += instance.OnCollectCut;
             @CollectCut.performed += instance.OnCollectCut;
             @CollectCut.canceled += instance.OnCollectCut;
+            @InventoryLook.started += instance.OnInventoryLook;
+            @InventoryLook.performed += instance.OnInventoryLook;
+            @InventoryLook.canceled += instance.OnInventoryLook;
         }
 
         /// <summary>
@@ -515,6 +545,9 @@ public partial class @NewInputAction: IInputActionCollection2, IDisposable
             @CollectCut.started -= instance.OnCollectCut;
             @CollectCut.performed -= instance.OnCollectCut;
             @CollectCut.canceled -= instance.OnCollectCut;
+            @InventoryLook.started -= instance.OnInventoryLook;
+            @InventoryLook.performed -= instance.OnInventoryLook;
+            @InventoryLook.canceled -= instance.OnInventoryLook;
         }
 
         /// <summary>
@@ -604,5 +637,12 @@ public partial class @NewInputAction: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnCollectCut(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "InventoryLook" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnInventoryLook(InputAction.CallbackContext context);
     }
 }
