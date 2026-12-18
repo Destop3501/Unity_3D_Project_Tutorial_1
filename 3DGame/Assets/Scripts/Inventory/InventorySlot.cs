@@ -132,7 +132,7 @@ public class InventorySlot : MonoBehaviour
     {
         if (inventorySlots.Count == 0)
         {
-            SlotAssigner();
+            SlotAssigner()
         }
 
         foreach (GameObject slot in inventorySlots)
@@ -140,11 +140,11 @@ public class InventorySlot : MonoBehaviour
             if (slot != null && slot.transform.childCount == 0)
             {
                 isFull = false;
-                return isFull;
+                return false;
             }
         }
 
         isFull = true;
-        return isFull;
+        return true;
     }
 }
