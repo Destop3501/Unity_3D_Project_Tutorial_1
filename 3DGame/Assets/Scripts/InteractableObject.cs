@@ -18,7 +18,13 @@ public class InteractableObject : MonoBehaviour
         {
             return;
         }
-
-        Destroy(gameObject);
+        else
+        {
+            if (!InventorySlot.Instance.CheckItFull())
+            {
+                InventorySlot.Instance.AddItemToInventory(ItemName);
+                Destroy(gameObject);
+            }
+        }
     }
 }
