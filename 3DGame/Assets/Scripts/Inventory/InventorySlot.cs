@@ -6,12 +6,11 @@ public class InventorySlot : MonoBehaviour
     public static InventorySlot Instance { get; private set; }
 
     [SerializeField] private GameObject inventoryScreenUI;
+    private List<GameObject> inventorySlots = new List<GameObject>();
+    private List<string> ItemList = new List<string>();
 
     private bool isOpen;
     private bool isFull;
-
-    private List<GameObject> inventorySlots = new List<GameObject>();
-    private List<string> ItemList = new List<string>();
 
     private GameObject ItemToAdd;
     private GameObject whatSlotToEquep;
@@ -31,7 +30,6 @@ public class InventorySlot : MonoBehaviour
     private void Start()
     {
         isOpen = false;
-
         SlotAssigner();
     }
 
@@ -54,29 +52,75 @@ public class InventorySlot : MonoBehaviour
 
     private void SlotAssigner()
     {
+        inventorySlots.Clear();
+
+        if (inventoryScreenUI == null)
+        {
+            return;
+        }
+
+        // Find all slot GameObjects via their ItemSlot component (works even while inventoryScreenUI is inactive
+        // and does not require a "Slot" tag to exist in TagManager)
+        ItemSlot[] slots = inventoryScreenUI.GetComponentsInChildren<ItemSlot>(true);
+        if (slots.Length > 0)
+        {
+            foreach (ItemSlot slot in slots)
+            {
+                inventorySlots.Add(slot.gameObject);
+            }
+            return;
+        }
+
+        // Fallback: use direct children of inventoryScreenUI
         foreach (Transform child in inventoryScreenUI.transform)
         {
-            if (child.CompareTag("Slot"))
-            {
-                inventorySlots.Add(child.gameObject);
-            }
+            inventorySlots.Add(child.gameObject);
         }
     }
 
     public void AddItemToInventory(string item)
     {
-        whatSlotToEquep = FindTheSlotCanBEEquipped();
-        ItemToAdd = (GameObject)Instantiate(Resources.Load<GameObject>(item), whatSlotToEquep.transform.position, whatSlotToEquep.transform.rotation);
-        ItemToAdd.transform.SetParent(whatSlotToEquep.transform);
+        if (inventorySlots.Count == 0)
+        {
+            SlotAssigner();
+        }
 
-        ItemList.Add(item);
+        if (string.IsNullOrWhiteSpace(item) || CheckItFull())
+        {
+            return;
+        }
+
+        string cleanItemName = item.Trim();
+        GameObject itemPrefab = Resources.Load<GameObject>(cleanItemName);
+        if (itemPrefab == null)
+        {
+            Debug.LogWarning($"Could not find '{cleanItemName}' prefab inside Assets/Resources/");
+            return;
+        }
+
+        whatSlotToEquep = FindTheSlotCanBEEquipped();
+        if (whatSlotToEquep == null)
+        {
+            return;
+        }
+
+        ItemToAdd = Instantiate(itemPrefab, whatSlotToEquep.transform, false);
+        RectTransform itemRect = ItemToAdd.GetComponent<RectTransform>();
+        if (itemRect != null)
+        {
+            itemRect.anchoredPosition = Vector2.zero;
+            itemRect.localRotation = Quaternion.identity;
+            itemRect.localScale = Vector3.one;
+        }
+
+        ItemList.Add(cleanItemName);
     }
 
     private GameObject FindTheSlotCanBEEquipped()
     {
         foreach (GameObject slot in inventorySlots)
         {
-            if (slot.transform.childCount == 0)
+            if (slot != null && slot.transform.childCount == 0)
             {
                 return slot;
             }
@@ -86,14 +130,20 @@ public class InventorySlot : MonoBehaviour
 
     public bool CheckItFull()
     {
+        if (inventorySlots.Count == 0)
+        {
+            SlotAssigner();
+        }
+
         foreach (GameObject slot in inventorySlots)
         {
-            if (slot.transform.childCount == 0)
+            if (slot != null && slot.transform.childCount == 0)
             {
                 isFull = false;
                 return isFull;
             }
         }
+
         isFull = true;
         return isFull;
     }

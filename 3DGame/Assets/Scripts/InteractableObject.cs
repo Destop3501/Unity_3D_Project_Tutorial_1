@@ -14,17 +14,15 @@ public class InteractableObject : MonoBehaviour
 
     public void Collect()
     {
-        if (!isCollectable)
+        if (!isCollectable || InventorySlot.Instance == null)
         {
             return;
         }
-        else
+
+        if (!InventorySlot.Instance.CheckItFull())
         {
-            if (!InventorySlot.Instance.CheckItFull())
-            {
-                InventorySlot.Instance.AddItemToInventory(ItemName);
-                Destroy(gameObject);
-            }
+            InventorySlot.Instance.AddItemToInventory(ItemName);
+            Destroy(gameObject);
         }
     }
 }

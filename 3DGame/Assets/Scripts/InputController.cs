@@ -52,7 +52,7 @@ public class InputController : MonoBehaviour
 
     public bool IsEOrLeftMouseButtonClick()
     {
-        return inputSystem.Player.CollectCut.IsPressed();
+        return inputSystem.Player.CollectCut.WasPressedThisFrame();
     }
 
     //For the Movement

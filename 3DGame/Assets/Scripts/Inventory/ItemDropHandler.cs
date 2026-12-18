@@ -21,7 +21,7 @@ public class ItemDropHandler : MonoBehaviour, IBeginDragHandler, IDragHandler, I
         canvasGroup = GetComponent<CanvasGroup>();
         if (canvas == null)
         {
-            canvas = GetComponentInParent<Canvas>();
+            canvas = GetComponentInParent<Canvas>(true);
         }
     }
 
