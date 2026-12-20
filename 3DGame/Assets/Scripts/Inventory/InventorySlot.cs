@@ -132,7 +132,7 @@ public class InventorySlot : MonoBehaviour
     {
         if (inventorySlots.Count == 0)
         {
-            SlotAssigner()
+            SlotAssigner();
         }
 
         foreach (GameObject slot in inventorySlots)
