@@ -1995,7 +1995,7 @@ GameObject:
   - component: {fileID: 755723437}
   - component: {fileID: 755723436}
   m_Layer: 5
-  m_Name: Button
+  m_Name: CraftingButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2469,7 +2469,7 @@ GameObject:
   - component: {fileID: 881437964}
   - component: {fileID: 881437963}
   m_Layer: 5
-  m_Name: Reg1
+  m_Name: Recurement
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3087,6 +3087,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 151585abbc53bb3409eebd8c78724637, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CraftingSystem
+  craftingUI: {fileID: 532138231}
+  toolUI: {fileID: 1607400486}
+  toolButton: {fileID: 1712770493}
+  carftButton: {fileID: 755723436}
+  requirementText: {fileID: 881437964}
+  titleText: {fileID: 1968880701}
+  toolImage: {fileID: 63102984}
 --- !u!1001 &1188961427
 PrefabInstance:
   m_ObjectHideFlags: 0

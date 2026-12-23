@@ -6,6 +6,7 @@ public class InventorySlot : MonoBehaviour
     public static InventorySlot Instance { get; private set; }
 
     [SerializeField] private GameObject inventoryScreenUI;
+    [SerializeField] private GameObject craftingUI;
     private List<GameObject> inventorySlots = new List<GameObject>();
     private List<string> ItemList = new List<string>();
 
@@ -39,6 +40,7 @@ public class InventorySlot : MonoBehaviour
         {
             isOpen = !isOpen;
             inventoryScreenUI.SetActive(isOpen);
+            craftingUI.SetActive(isOpen);
 
             Cursor.lockState = isOpen ? CursorLockMode.None : CursorLockMode.Locked;
             Cursor.visible = isOpen;
@@ -146,5 +148,15 @@ public class InventorySlot : MonoBehaviour
 
         isFull = true;
         return true;
+    }
+
+    public bool GetIsOpen()
+    {
+        return isOpen;
+    }
+
+    public List<string> GetInventoryList()
+    {
+        return ItemList;
     }
 }

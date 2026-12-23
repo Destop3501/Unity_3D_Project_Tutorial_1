@@ -11,23 +11,53 @@ public class CraftingSystem : MonoBehaviour
     [SerializeField] private GameObject toolUI;
 
     private List<string> inventoryList = new List<string>();
+    private Dictionary<string, int> InventoryDictionary = new Dictionary<string, int>();
 
-    [SerializeField] private Button toolButton;
     [SerializeField] private Button carftButton;
+    [SerializeField] private Button toolButton;
     [SerializeField] private TextMeshProUGUI requirementText;
     [SerializeField] private TextMeshProUGUI titleText;
     [SerializeField] private Image toolImage;
 
-    private bool isOpen;
+    private bool isToolOpen;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private void Start()
     {
-        isOpen = false;
+        isToolOpen = false;
+        toolButton.onClick.AddListener(() => OnToolButtonClicked());
+    }
+
+    private void OnToolButtonClicked()
+    {
+        if (isToolOpen == false)
+        {
+            craftingUI.SetActive(false);
+            toolUI.SetActive(true);
+            isToolOpen = true;
+        }
+        else
+        {
+            craftingUI.SetActive(true);
+            toolUI.SetActive(false);
+            isToolOpen = false;
+        }
     }
 
     // Update is called once per frame
-    void Update()
+    private void Update()
     {
-        
+        inventoryList = InventorySlot.Instance.GetInventoryList();
+
+        if (!InventorySlot.Instance.GetIsOpen())
+        {
+            craftingUI.SetActive(false);
+            toolUI.SetActive(false);
+            isToolOpen = false;
+        }
+
+        foreach (string item in inventoryList)
+        {
+
+        }
     }
 }
