@@ -13,7 +13,7 @@ public class CraftingSystem : MonoBehaviour
     private List<string> inventoryList = new List<string>();
     private Dictionary<string, int> InventoryDictionary = new Dictionary<string, int>();
 
-    [SerializeField] private Button carftButton;
+    [SerializeField] private Button craftButton;
     [SerializeField] private Button toolButton;
     [SerializeField] private TextMeshProUGUI requirementText;
     [SerializeField] private TextMeshProUGUI titleText;
@@ -25,6 +25,12 @@ public class CraftingSystem : MonoBehaviour
     {
         isToolOpen = false;
         toolButton.onClick.AddListener(() => OnToolButtonClicked());
+        craftButton.onClick.AddListener(() => OnCraftButtonClicked(titleText.text));
+    }
+
+    private void OnCraftButtonClicked(string item)
+    {
+        InventorySlot.Instance.AddItemToInventory(item);
     }
 
     private void OnToolButtonClicked()
