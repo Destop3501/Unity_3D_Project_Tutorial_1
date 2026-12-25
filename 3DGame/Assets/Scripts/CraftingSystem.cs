@@ -3,6 +3,22 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine.UI;
 
+public class Axe
+{
+    private int Stick = 3;
+    private int Stone = 3;
+
+    public int getStick()
+    {
+        return Stick;
+    }
+
+    public int getStone()
+    {
+        return Stone;
+    }
+}
+
 public class CraftingSystem : MonoBehaviour
 {
     public static CraftingSystem Instance { get; private set; }
@@ -30,7 +46,14 @@ public class CraftingSystem : MonoBehaviour
 
     private void OnCraftButtonClicked(string item)
     {
-        InventorySlot.Instance.AddItemToInventory(item);
+        string itemName = item.Trim().ToLower();
+
+        if (itemName == "axe")
+        {
+            Axe axe = new Axe();
+        }
+
+        InventorySlot.Instance.AddItemToInventory(item.Trim());
     }
 
     private void OnToolButtonClicked()

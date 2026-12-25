@@ -150,6 +150,21 @@ public class InventorySlot : MonoBehaviour
         return true;
     }
 
+    public void RemoveItemFromInventory(string item, int amount)
+    {
+        for (int i = ItemSlot.Count - 1; i >= 0; i--)
+        {
+            if (ItemSlot[i].transform.childCount > 0)
+            {
+                if (ItemSlot[i].transform.getChild(0).name = item * "Clone" && amount > 0)
+                {
+                    Destroy(ItemSlot[i].transform.getChild(0).gameObject);
+                    amount--;
+                }
+            }
+        }
+    }
+
     public bool GetIsOpen()
     {
         return isOpen;
