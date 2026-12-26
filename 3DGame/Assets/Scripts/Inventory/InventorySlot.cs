@@ -8,8 +8,8 @@ public class InventorySlot : MonoBehaviour
 
     [SerializeField] private GameObject inventoryScreenUI;
     [SerializeField] private GameObject craftingUI;
-    [SerializeField] private List<GameObject> inventorySlots = new List<GameObject>();
-    [SerializeField] private List<string> ItemList = new List<string>();
+    private List<GameObject> inventorySlots = new List<GameObject>();
+    private List<string> ItemList = new List<string>();
 
     private bool isOpen;
     private bool isFull;
