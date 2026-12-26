@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -7,8 +8,8 @@ public class InventorySlot : MonoBehaviour
 
     [SerializeField] private GameObject inventoryScreenUI;
     [SerializeField] private GameObject craftingUI;
-    private List<GameObject> inventorySlots = new List<GameObject>();
-    private List<string> ItemList = new List<string>();
+    [SerializeField] private List<GameObject> inventorySlots = new List<GameObject>();
+    [SerializeField] private List<string> ItemList = new List<string>();
 
     private bool isOpen;
     private bool isFull;
@@ -32,6 +33,7 @@ public class InventorySlot : MonoBehaviour
     {
         isOpen = false;
         SlotAssigner();
+        UpdateItemList();
     }
 
     private void Update()
@@ -40,7 +42,10 @@ public class InventorySlot : MonoBehaviour
         {
             isOpen = !isOpen;
             inventoryScreenUI.SetActive(isOpen);
-            craftingUI.SetActive(isOpen);
+            if (craftingUI != null)
+            {
+                craftingUI.SetActive(isOpen);
+            }
 
             Cursor.lockState = isOpen ? CursorLockMode.None : CursorLockMode.Locked;
             Cursor.visible = isOpen;
@@ -80,6 +85,25 @@ public class InventorySlot : MonoBehaviour
         }
     }
 
+    public void UpdateItemList()
+    {
+        if (inventorySlots.Count == 0)
+        {
+            SlotAssigner();
+        }
+
+        ItemList.Clear();
+
+        foreach (GameObject slot in inventorySlots)
+        {
+            if (slot != null && slot.transform.childCount > 0)
+            {
+                string itemName = slot.transform.GetChild(0).name.Replace("(Clone)", "").Trim();
+                ItemList.Add(itemName);
+            }
+        }
+    }
+
     public void AddItemToInventory(string item)
     {
         if (inventorySlots.Count == 0)
@@ -115,7 +139,7 @@ public class InventorySlot : MonoBehaviour
             itemRect.localScale = Vector3.one;
         }
 
-        ItemList.Add(cleanItemName);
+        UpdateItemList();
     }
 
     private GameObject FindTheSlotCanBEEquipped()
@@ -152,17 +176,36 @@ public class InventorySlot : MonoBehaviour
 
     public void RemoveItemFromInventory(string item, int amount)
     {
-        for (int i = ItemSlot.Count - 1; i >= 0; i--)
+        if (string.IsNullOrWhiteSpace(item) || amount <= 0)
         {
-            if (ItemSlot[i].transform.childCount > 0)
+            return;
+        }
+
+        if (inventorySlots.Count == 0)
+        {
+            SlotAssigner();
+        }
+
+        string targetName = item.Trim();
+
+        for (int i = inventorySlots.Count - 1; i >= 0 && amount > 0; i--)
+        {
+            if (inventorySlots[i] != null && inventorySlots[i].transform.childCount > 0)
             {
-                if (ItemSlot[i].transform.getChild(0).name = item * "Clone" && amount > 0)
+                Transform child = inventorySlots[i].transform.GetChild(0);
+                string childItemName = child.name.Replace("(Clone)", "").Trim();
+
+                if (string.Equals(childItemName, targetName, StringComparison.OrdinalIgnoreCase))
                 {
-                    Destroy(ItemSlot[i].transform.getChild(0).gameObject);
+                    // Detach before Destroy so childCount updates immediately on this frame
+                    child.SetParent(null);
+                    Destroy(child.gameObject);
                     amount--;
                 }
             }
         }
+
+        UpdateItemList();
     }
 
     public bool GetIsOpen()

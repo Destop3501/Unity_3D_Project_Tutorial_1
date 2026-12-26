@@ -23,12 +23,15 @@ public class ItemSlot : MonoBehaviour, IDropHandler
         Debug.Log("OnDrop");
 
         //if there is not item already then set our item.
-        if (!Item)
+        if (!Item && ItemDropHandler.itemBeingDragged != null)
         {
-
             ItemDropHandler.itemBeingDragged.transform.SetParent(transform);
             ItemDropHandler.itemBeingDragged.transform.localPosition = new Vector2(0, 0);
 
+            if (InventorySlot.Instance != null)
+            {
+                InventorySlot.Instance.UpdateItemList();
+            }
         }
     }
 }
