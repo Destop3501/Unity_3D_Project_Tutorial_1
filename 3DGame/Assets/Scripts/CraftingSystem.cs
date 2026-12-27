@@ -75,6 +75,7 @@ public class CraftingSystem : MonoBehaviour
     // Update is called once per frame
     private void Update()
     {
+        RefreshNeedItems()
         inventoryList = InventorySlot.Instance.GetInventoryList();
 
         if (!InventorySlot.Instance.GetIsOpen())
@@ -88,5 +89,11 @@ public class CraftingSystem : MonoBehaviour
         {
 
         }
+    }
+
+    private void RefreshNeedItems()
+    {
+
+
     }
 }
