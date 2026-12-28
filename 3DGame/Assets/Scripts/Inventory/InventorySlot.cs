@@ -31,6 +31,8 @@ public class InventorySlot : MonoBehaviour
 
     private void Start()
     {
+        inventoryScreenUI.gameObject.SetActive(false);
+
         isOpen = false;
         SlotAssigner();
         UpdateItemList();

@@ -3087,10 +3087,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 151585abbc53bb3409eebd8c78724637, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CraftingSystem
-  craftingUI: {fileID: 532138231}
+  carftingUI: {fileID: 532138231}
   toolUI: {fileID: 1607400486}
-  toolButton: {fileID: 1712770493}
   carftButton: {fileID: 755723436}
+  toolButton: {fileID: 1712770493}
   requirementText: {fileID: 881437964}
   titleText: {fileID: 1968880701}
   toolImage: {fileID: 63102984}
@@ -4575,6 +4575,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InventorySlot
   inventoryScreenUI: {fileID: 1115899489}
+  craftingUI: {fileID: 532138231}
 --- !u!1001 &1776635236
 PrefabInstance:
   m_ObjectHideFlags: 0
