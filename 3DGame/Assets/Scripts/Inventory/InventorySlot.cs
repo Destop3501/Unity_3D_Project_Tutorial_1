@@ -80,7 +80,6 @@ public class InventorySlot : MonoBehaviour
             return;
         }
 
-        // Fallback: use direct children of inventoryScreenUI
         foreach (Transform child in inventoryScreenUI.transform)
         {
             inventorySlots.Add(child.gameObject);
@@ -142,6 +141,7 @@ public class InventorySlot : MonoBehaviour
         }
 
         UpdateItemList();
+        CraftingSystem.Instance.RefreshNeedItems();
     }
 
     private GameObject FindTheSlotCanBEEquipped()
@@ -208,6 +208,7 @@ public class InventorySlot : MonoBehaviour
         }
 
         UpdateItemList();
+        CraftingSystem.Instance.RefreshNeedItems();
     }
 
     public bool GetIsOpen()

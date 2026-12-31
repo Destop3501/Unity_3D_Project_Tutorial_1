@@ -10,7 +10,6 @@ public class CraftingSystem : MonoBehaviour
 {
     public static CraftingSystem Instance { get; private set; }
 
-    [FormerlySerializedAs("carftingUI")]
     [SerializeField] private GameObject craftingUI;
     [SerializeField] private GameObject toolUI;
 
@@ -18,7 +17,6 @@ public class CraftingSystem : MonoBehaviour
     private Dictionary<string, int> InventoryDictionary = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
     private Dictionary<string, Buleprint> blueprints = new Dictionary<string, Buleprint>(StringComparer.OrdinalIgnoreCase);
 
-    [FormerlySerializedAs("carftButton")]
     [SerializeField] private Button craftButton;
     [SerializeField] private Button toolButton;
     [SerializeField] private TextMeshProUGUI requirementText;
@@ -164,8 +162,6 @@ public class CraftingSystem : MonoBehaviour
             return;
         }
 
-        RefreshNeedItems();
-
         if (!InventorySlot.Instance.GetIsOpen())
         {
             craftingUI.SetActive(false);
@@ -174,7 +170,7 @@ public class CraftingSystem : MonoBehaviour
         }
     }
 
-    private void RefreshNeedItems()
+    public void RefreshNeedItems()
     {
         InventoryDictionary.Clear();
         inventoryList = InventorySlot.Instance.GetInventoryList();
