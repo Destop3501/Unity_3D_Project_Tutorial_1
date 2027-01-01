@@ -68,8 +68,6 @@ public class InventorySlot : MonoBehaviour
             return;
         }
 
-        // Find all slot GameObjects via their ItemSlot component (works even while inventoryScreenUI is inactive
-        // and does not require a "Slot" tag to exist in TagManager)
         ItemSlot[] slots = inventoryScreenUI.GetComponentsInChildren<ItemSlot>(true);
         if (slots.Length > 0)
         {
@@ -199,7 +197,6 @@ public class InventorySlot : MonoBehaviour
 
                 if (string.Equals(childItemName, targetName, StringComparison.OrdinalIgnoreCase))
                 {
-                    // Detach before Destroy so childCount updates immediately on this frame
                     child.SetParent(null);
                     Destroy(child.gameObject);
                     amount--;

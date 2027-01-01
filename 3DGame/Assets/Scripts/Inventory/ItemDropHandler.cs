@@ -14,7 +14,6 @@ public class ItemDropHandler : MonoBehaviour, IBeginDragHandler, IDragHandler, I
     Vector3 startPosition;
     Transform startParent;
     
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Awake()
     {
         rectTransform = GetComponent<RectTransform>();
@@ -30,7 +29,6 @@ public class ItemDropHandler : MonoBehaviour, IBeginDragHandler, IDragHandler, I
 
         Debug.Log("OnBeginDrag");
         canvasGroup.alpha = .6f;
-        //So the ray cast will ignore the item itself.
         canvasGroup.blocksRaycasts = false;
         startPosition = transform.position;
         startParent = transform.parent;
@@ -41,7 +39,6 @@ public class ItemDropHandler : MonoBehaviour, IBeginDragHandler, IDragHandler, I
 
     public void OnDrag(PointerEventData eventData)
     {
-        //So the item will move with our mouse (at same speed)  and so it will be consistant if the canvas has a different scale (other then 1);
         rectTransform.anchoredPosition += eventData.delta / canvas.scaleFactor;
 
     }

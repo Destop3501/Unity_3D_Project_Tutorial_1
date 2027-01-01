@@ -23,7 +23,6 @@ public class CraftingSystem : MonoBehaviour
     [SerializeField] private TextMeshProUGUI titleText;
     [SerializeField] private Image toolImage;
 
-    // Blueprints (supports 1, 2, or 3 requirements — any new Buleprint field added here is auto-registered!)
     public Buleprint AxeBLP = new Buleprint("Axe", "Stick", 3, "Stone", 3);
 
     private bool isToolOpen;
@@ -49,10 +48,10 @@ public class CraftingSystem : MonoBehaviour
         {
             if (field.FieldType == typeof(Buleprint) && field.GetValue(this) is Buleprint bp)
             {
-                blueprints[field.Name] = bp; // e.g. "AxeBLP"
+                blueprints[field.Name] = bp;
                 if (!string.IsNullOrWhiteSpace(bp.itemName))
                 {
-                    blueprints[bp.itemName.Trim()] = bp; // e.g. "Axe"
+                    blueprints[bp.itemName.Trim()] = bp; 
                 }
             }
         }
@@ -102,7 +101,6 @@ public class CraftingSystem : MonoBehaviour
         }
     }
 
-    // String overload: converts "Axe" or "AxeBLP" string into its Buleprint object
     public void CraftAnyItem(string blueprintName)
     {
         Buleprint bp = GetBlueprint(blueprintName);
@@ -193,7 +191,6 @@ public class CraftingSystem : MonoBehaviour
             }
         }
 
-        // Look up the active Blueprint from titleText (falls back to AxeBLP)
         Buleprint activeBP = (titleText != null ? GetBlueprint(titleText.text) : null) ?? AxeBLP;
 
         if (requirementText != null && activeBP != null)

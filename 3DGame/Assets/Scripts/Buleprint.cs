@@ -12,7 +12,6 @@ public class Buleprint
     public string req3 { get; private set; }
     public int req3amount { get; private set; }
 
-    // 1 Requirement Blueprint
     public Buleprint(string name, string req1, int req1amount)
     {
         itemName = name;
@@ -22,7 +21,6 @@ public class Buleprint
         this.req1amount = req1amount;
     }
 
-    // 2 Requirements Blueprint
     public Buleprint(string name, string req1, int req1amount, string req2, int req2amount)
     {
         itemName = name;
@@ -35,13 +33,11 @@ public class Buleprint
         this.req2amount = req2amount;
     }
 
-    // 2 Requirements Blueprint (alternate parameter order)
     public Buleprint(string name, string req1, string req2, int req1amount, int req2amount)
         : this(name, req1, req1amount, req2, req2amount)
     {
     }
 
-    // 3 Requirements Blueprint
     public Buleprint(string name, string req1, int req1amount, string req2, int req2amount, string req3, int req3amount)
     {
         itemName = name;
